@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "version": 1,
+    "created": "2025-09-03",
+    "encoding": "utf-8",
+    "notes": "Mapiranje konstrukata na točne nazive stupaca iz ankete; Likert 1–5; score=mean; alpha_gate=0.70."
+  },
+
+  "filters": {
+    "must_equal": {
+      "Boravite li primarno u gradu Zagrebu?": "Da",
+      "Jeste li u posljednjih 12 mjeseci naručili hranu putem digitalne platforme (Glovo, Wolt, Bolt Food...) barem jednom?": "Da"
+    }
+  },
+
+  "variables": {
+    "platforms_used": {
+      "column": "Koje platforme ste koristili?",
+      "type": "multi_label",
+      "separator": ",",
+      "labels": ["Bolt Food", "Glovo", "Wolt"]
+    },
+    "freq_monthly": {
+      "column": "Koliko puta mjesečno u prosjeku naručujete hranu?",
+      "type": "ordinal",
+      "order": ["< 1", "1 - 5", "6 - 10", "11 - 15", "16 ili više"]
+    },
+    "party_size": {
+      "column": "Za koliko ljudi najčešće naručujete?",
+      "type": "ordinal",
+      "order": ["1", "2", "3", "4", "5 ili više"]
+    },
+    "order_value": {
+      "column": "Koliko bude prosječan iznos po Vašoj narudžbi? (neovisno o broju ljudi, uz sve dodatne troškove platforme uračunate)",
+      "type": "ordinal",
+      "order": ["Ispod 10 €", "10 - 20 €", "20 - 30 €", "30 - 40 €", "40 - 50 €", "Više od 50 €"],
+      "map_to_numeric": {
+        "Ispod 10 €": 8,
+        "10 - 20 €": 15,
+        "20 - 30 €": 25,
+        "30 - 40 €": 35,
+        "40 - 50 €": 45,
+        "Više od 50 €": 55
+      }
+    }
+  },
+
+  "constructs": [
+    {
+      "name": "prakticnost",
+      "label": "Percepcija praktičnosti",
+      "items": [
+        "Aplikacije za naručivanje hrane štede mi vrijeme u danu.",
+        "Naručivanje preko aplikacije jednostavnije mi je nego kuhati ili ići u restoran.",
+        "Naručivanje preko aplikacija dobro se uklapa u moj dnevni raspored.",
+        "Naručivanje bez telefonskog poziva i čekanja štedi mi vrijeme i živce."
+      ],
+      "reverse": [],
+      "score": "mean",
+      "alpha_gate": 0.70,
+      "direction": "više = praktičnije"
+    },
+    {
+      "name": "cijena_promocije",
+      "label": "Cijena i promocije",
+      "items": [
+        "Cijena dostave bitno utječe na moju odluku o naručivanju.",
+        "Bez kupona i popusta rjeđe bih naručivao/la.",
+        "“Service fee” (naknada za uslugu) i druge naknade smanjuju moju spremnost na naručivanje.",
+        "Ako nema popusta ili akcije, sklon/a sam odgoditi narudžbu."
+      ],
+      "reverse": [],
+      "score": "mean",
+      "alpha_gate": 0.70,
+      "direction": "više = veća cjenovna osjetljivost / veći utjecaj promocija"
+    },
+    {
+      "name": "logistika_pouzdanost",
+      "label": "Logistika i pouzdanost",
+      "items": [
+        "Procijenjeno vrijeme dostave u aplikaciji uglavnom odgovara stvarnom vremenu.",
+        "Praćenje statusa narudžbe (order tracking) važno mi je za dobro iskustvo.",
+        "Hrana mi obično stiže dobre kvalitete i temperature.",
+        "Kašnjenja dulja od 15 minuta događaju se rijetko."
+      ],
+      "reverse": [],
+      "score": "mean",
+      "alpha_gate": 0.70,
+      "direction": "više = veća percipirana pouzdanost i kvaliteta usluge"
+    },
+    {
+      "name": "zadovoljstvo",
+      "label": "Zadovoljstvo i vrijednost",
+      "items": [
+        "Općenito sam zadovoljan/na uslugom platformi koje koristim.",
+        "Vrijednost koju dobivam opravdava ukupni trošak narudžbi."
+      ],
+      "reverse": [],
+      "score": "mean",
+      "alpha_gate": 0.70,
+      "direction": "više = zadovoljniji/percipirano veća vrijednost"
+    },
+    {
+      "name": "namjera_lojalnost",
+      "label": "Namjera nastavka i lojalnost",
+      "items": [
+        "Planiram i u sljedećih 6 mjeseci nastaviti koristiti platforme za naručivanje hrane.",
+        "Vjeran/na sam platformama koje koristim i ne bih lako prešao/la na druge."
+      ],
+      "reverse": [],
+      "score": "mean",
+      "alpha_gate": 0.70,
+      "direction": "više = jača namjera nastavka/lojalnost"
+    },
+    {
+      "name": "zamjena_ponasanja",
+      "label": "Zamjena ponašanja (substitucija)",
+      "items": [
+        "Zbog platformi rjeđe posjećujem restorane uživo.",
+        "Zbog platformi rjeđe kuham kod kuće.",
+        "Zbog platformi češće biram naručivanje umjesto drugih opcija obroka.",
+        "U odnosu na ranije, veći udio mojih obroka dolazi putem dostave."
+      ],
+      "reverse": [],
+      "score": "mean",
+      "alpha_gate": 0.70,
+      "direction": "više = veća zamjena u korist dostave"
+    },
+    {
+      "name": "percepcija_pozitivni_efekti",
+      "label": "Percepcija pozitivnih učinaka",
+      "items": [
+        "Platforme poboljšavaju dostupnost hrane u mom kvartu.",
+        "Platforme stvaraju dodatne prilike za zaradu dostavljačima."
+      ],
+      "reverse": [],
+      "score": "mean",
+      "alpha_gate": 0.70,
+      "direction": "više = pozitivniji stav o učincima"
+    },
+    {
+      "name": "percepcija_negativni_efekti",
+      "label": "Percepcija negativnih učinaka",
+      "items": [
+        "Visoke provizije platformi predstavljaju problem za male ugostitelje.",
+        "Platforme negativno utječu na održivost malih restorana."
+      ],
+      "reverse": [],
+      "score": "mean",
+      "alpha_gate": 0.70,
+      "direction": "više = negativniji stav o učincima"
+    }
+  ],
+
+  "dependent_variables": {
+    "intention": {
+      "needles": [
+        "Planiram i u sljedećih 6 mjeseci nastaviti koristiti platforme za naručivanje hrane."
+      ],
+      "reverse": [],
+      "score": "mean"
+    },
+    "loyalty": {
+      "needles": [
+        "Vjeran/na sam platformama koje koristim i ne bih lako prešao/la na druge."
+      ],
+      "reverse": [],
+      "score": "mean"
+    },
+    "frequency": {
+      "from_variable": "freq_monthly"
+    }
+  }
+}
